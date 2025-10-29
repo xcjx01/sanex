@@ -8,25 +8,31 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Endpoint utama: /.well-known/x402
+// Root
+app.get("/", (req, res) => {
+  res.send("✅ SANEX402 Agent is running. Check /.well-known/x402 for API.");
+});
+
+// X402 Main Endpoint
 app.get("/.well-known/x402", (req, res) => {
   res.json({
     protocol: "x402",
     version: "1.0",
-    recipient: "0x62Ae4503A0430D94ACebF3C3427a940E85511111",
-    token: "USDC",
-    price_usd: 5,
-    resource: "Mint Token",
+    recipient: process.env.RECIPIENT_ADDRESS || "0x62Ae4503A0430D94ACebF3C3427a940E85511111",
+    token: process.env.PAYMENT_TOKEN || "USDC",
+    price_usd: parseFloat(process.env.PRICE_USD) || 5,
+    resource: process.env.RESOURCE_NAME || "Mint Token",
     description: "Exclusive on-chain data from SANEX402 Agent",
     endpoints: [
-      "https://sanex402-nherkww3t-ega-stias-projects.vercel.app/recipient/0x62Ae4503A0430D94ACebF3C3427a940E85511111/resources"
+      process.env.ENDPOINT_RESOURCES || "https://sanex402.vercel.app/recipient/0x62Ae4503A0430D94ACebF3C3427a940E85511111/resources"
     ]
   });
 });
 
-// Endpoint daftar resource
+// Endpoint Daftar Resource
 app.get("/recipient/:address/resources", (req, res) => {
   const { address } = req.params;
+
   res.json({
     recipient: address,
     resources: [
@@ -37,13 +43,13 @@ app.get("/recipient/:address/resources", (req, res) => {
         price_usd: 5,
         token: "USDC",
         payment_address: "0x62Ae4503A0430D94ACebF3C3427a940E85511111",
-        url: "https://sanex402-nherkww3t-ega-stias-projects.vercel.app/resource/0x62Ae4503A0430D94ACebF3C3427a940E85511111",
+        url: `https://sanex402.vercel.app/resource/0x62Ae4503A0430D94ACebF3C3427a940E85511111`,
         requires_payment: true
       }
     ]
   });
 });
 
-// Jalankan server lokal
+// Start Server
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
