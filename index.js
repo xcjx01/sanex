@@ -24,7 +24,7 @@ app.get("/.well-known/x402", (req, res) => {
     resource: process.env.RESOURCE_NAME || "Mint Token",
     description: "Exclusive on-chain data from SANEX402 Agent",
     endpoints: [
-      process.env.ENDPOINT_RESOURCES || "https://sanex402.vercel.app/recipient/0x62Ae4503A0430D94ACebF3C3427a940E85511111/resources"
+      process.env.ENDPOINT_RESOURCES || "https://sanex-ohoy.vercel.app/recipient/0x62Ae4503A0430D94ACebF3C3427a940E85511111/resources"
     ]
   });
 });
@@ -43,7 +43,7 @@ app.get("/recipient/:address/resources", (req, res) => {
         price_usd: 5,
         token: "USDC",
         payment_address: "0x62Ae4503A0430D94ACebF3C3427a940E85511111",
-        url: `https://sanex402.vercel.app/resource/0x62Ae4503A0430D94ACebF3C3427a940E85511111`,
+        url: `https://sanex-ohoy.vercel.app/resource/0x62Ae4503A0430D94ACebF3C3427a940E85511111`,
         requires_payment: true
       }
     ]
